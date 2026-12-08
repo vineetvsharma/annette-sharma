@@ -9,11 +9,11 @@
 <meta name="keywords" content="Los Angeles real estate agent, Orange County realtor, Southern California real estate advisor, Signal Hill real estate agent, new homes Signal Hill CA, The Courtyard at Signal Hill, Long Beach real estate, new construction homes Signal Hill, Annette Sharma realtor">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Annette Sharma">
-<link rel="canonical" href="https://www.annettesharma.com/">
+<link rel="canonical" href="https://vineetvsharma.github.io/annette-sharma/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Annette Sharma | Real Estate Advisor, Los Angeles & Orange County">
 <meta property="og:description" content="Now selling: The Courtyard at Signal Hill — eight new Mission-style homes at 1933 Temple Ave.">
-<meta property="og:url" content="https://www.annettesharma.com/">
+<meta property="og:url" content="https://vineetvsharma.github.io/annette-sharma/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="US-CA">
@@ -27,9 +27,9 @@
   "@graph": [
     {
       "@type": "RealEstateAgent",
-      "@id": "https://www.annettesharma.com/#agent",
+      "@id": "https://vineetvsharma.github.io/annette-sharma/#agent",
       "name": "Annette Sharma",
-      "url": "https://www.annettesharma.com/",
+      "url": "https://vineetvsharma.github.io/annette-sharma/",
       "telephone": "+1-818-424-7121",
       "email": "asharma.estates@gmail.com",
       "areaServed": ["Los Angeles County, CA", "Orange County, CA", "Southern California", "Signal Hill, CA", "Long Beach, CA"],
@@ -50,7 +50,7 @@
     },
     {
       "@type": "WebSite",
-      "url": "https://www.annettesharma.com/",
+      "url": "https://vineetvsharma.github.io/annette-sharma/",
       "name": "Annette Sharma Real Estate"
     }
   ]
@@ -326,10 +326,9 @@ footer p{margin:0 auto .4em}
       </div>
       <div>
         <form id="f" action="https://formsubmit.co/asharma.estates@gmail.com" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="New inquiry from annettesharma website">
+          <input type="hidden" name="_subject" value="New inquiry from Annette Sharma website">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="row">
             <label for="n">Name<input id="n" name="name" autocomplete="name" required></label>
             <label for="p">Phone<input id="p" name="phone" type="tel" autocomplete="tel"></label>
@@ -379,16 +378,17 @@ footer p{margin:0 auto .4em}
   const hb=document.getElementById('heroBg'),fs=document.querySelector('.slide img');if(hb&&fs)hb.src=fs.src;
   document.getElementById('yr').textContent=new Date().getFullYear();
   document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{sel.value=a.dataset.pick}));
+  const t0=Date.now();
   f.addEventListener('submit',async ev=>{
     ev.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
     const n=v('n'),e=v('e'),btn=document.getElementById('sendBtn');
     const say=t=>{ok.textContent=t;ok.classList.add('show')};
     if(!n||!/^\S+@\S+\.\S+$/.test(e)){say('Please add your name and a valid email so Annette can reach you.');return}
-    if(f._honey.value)return;
+    if(Date.now()-t0<2500){say('Please take a moment to fill in the form, then try again.');return}
     btn.disabled=true;btn.textContent='Sending…';
     const data={name:n,email:e,phone:v('p'),interest:document.getElementById('s').value,message:v('m'),
-      _subject:'New inquiry from '+n+' via annettesharma website',_template:'table',_captcha:'false'};
+      _subject:'New inquiry from '+n+' via website',_template:'table',_captcha:'false'};
     try{
       const r=await fetch('https://formsubmit.co/ajax/asharma.estates@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
       const j=await r.json().catch(()=>({}));
